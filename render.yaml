@@ -1,0 +1,14 @@
+# Render blueprint for the YTDWN API streaming service.
+# Creates a free Python web service that runs the same FastAPI app as
+# Vercel, plus the /api/stream endpoint (server downloads from Google and
+# streams bytes to the phone at full speed — the fix for YouTube throttling
+# direct stream URLs to ~KB/s from other IPs).
+# In the Render dashboard: New -> Blueprint -> select harshpatil110/YTDWN.
+services:
+  - type: web
+    name: ytdwn-api
+    env: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
