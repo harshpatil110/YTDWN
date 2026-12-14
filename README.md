@@ -59,4 +59,4 @@ pyinstaller --noconfirm --onefile --windowed --icon "assets/icon.ico" --name "YT
 - **Packaging**: PyInstaller
 
 ---
-*Designed for performance and aesthetics.*
+
